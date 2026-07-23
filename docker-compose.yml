@@ -1,0 +1,12 @@
+services:
+  financas:
+    build: .
+    container_name: financas-familia
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - financas_data:/app/data
+
+volumes:
+  financas_data:

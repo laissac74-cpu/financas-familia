@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finanças da Família</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="brand">Finanças da Família</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="pote">Pote do Mês</button>
+    <button class="tab-btn" data-tab="metas">Metas</button>
+    <button class="tab-btn" data-tab="resumo">Resumo</button>
+  </div>
+
+  <!-- PANEL: POTE DO MES -->
+  <div class="tab-panel active" id="panel-pote">
+    <div class="wrap">
+      <div class="subtitle" id="monthLabel">Controle de alimentação e combustível — pote da Laís e do Enzo</div>
+
+      <div class="jars">
+        <div class="jar-card">
+          <div class="jar-label">Alimentação</div>
+          <div class="jar-visual"><div class="jar-fill food" id="fillFood"></div></div>
+          <div class="jar-remaining" id="remainFood">R$ 0</div>
+          <div class="jar-of" id="ofFood">de R$ 0</div>
+          <button class="jar-budget-edit" onclick="editBudget('alimentacao')">ajustar orçamento</button>
+        </div>
+        <div class="jar-card">
+          <div class="jar-label">Combustível</div>
+          <div class="jar-visual"><div class="jar-fill fuel" id="fillFuel"></div></div>
+          <div class="jar-remaining" id="remainFuel">R$ 0</div>
+          <div class="jar-of" id="ofFuel">de R$ 0</div>
+          <button class="jar-budget-edit" onclick="editBudget('combustivel')">ajustar orçamento</button>
+        </div>
+      </div>
+
+      <div class="total-bar">
+        <div>
+          <div class="label">Sobra total do mês</div>
+          <div class="value" id="totalRemaining">R$ 0</div>
+        </div>
+        <div style="text-align:right">
+          <div class="label">Já gasto</div>
+          <div class="value" id="totalSpent" style="font-size:16px;">R$ 0</div>
+        </div>
+      </div>
+
+      <div class="section-title">Lançar um gasto</div>
+      <form id="expenseForm">
+        <div class="row">
+          <div class="field">
+            <label>Categoria</label>
+            <select id="inpCategory">
+              <option value="alimentacao">Alimentação</option>
+              <option value="combustivel">Combustível</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Valor (R$)</label>
+            <input type="number" id="inpValor" placeholder="0,00" step="0.01" inputmode="decimal">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Descrição</label>
+            <input type="text" id="inpDesc" placeholder="Ex: mercado, posto...">
+          </div>
+          <div class="field" style="max-width:130px;">
+            <label>Data</label>
+            <input type="date" id="inpData">
+          </div>
+        </div>
+        <button type="submit" class="btn-add">Lançar gasto</button>
+      </form>
+
+      <div class="section-title" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>Lançamentos do mês</span>
+        <select class="month-select" id="monthSelect"></select>
+      </div>
+      <div class="list" id="expenseList"></div>
+
+      <div class="footer-actions">
+        <button class="link-btn" id="newMonthBtn">Começar novo mês</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: METAS -->
+  <div class="tab-panel" id="panel-metas">
+    <div class="wrap">
+      <div class="subtitle">Metas de economia da família — ex: visto, viagem, reserva</div>
+
+      <div class="list" id="goalsList"></div>
+
+      <div class="section-title">Nova meta</div>
+      <form id="goalForm">
+        <div class="row">
+          <div class="field">
+            <label>Nome</label>
+            <input type="text" id="goalName" placeholder="Ex: Visto do Enzo">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Valor alvo (R$)</label>
+            <input type="number" id="goalTarget" placeholder="0,00" step="0.01" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label>Já guardado (R$)</label>
+            <input type="number" id="goalSaved" placeholder="0,00" step="0.01" inputmode="decimal">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Prazo (opcional)</label>
+            <input type="date" id="goalDeadline">
+          </div>
+        </div>
+        <button type="submit" class="btn-add">Criar meta</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PANEL: RESUMO -->
+  <div class="tab-panel" id="panel-resumo">
+    <div class="wrap">
+      <div class="subtitle">Família — Julho a Dezembro de 2026 · só visualização</div>
+      <div class="timeline" id="timeline"></div>
+
+      <div class="card">
+        <div class="card-title">Julho <span class="tag neg">fechamento real</span></div>
+        <div class="line"><span>Água</span><span class="val">R$ 130,00</span></div>
+        <div class="line"><span>Internet</span><span class="val">R$ 120,00</span></div>
+        <div class="line"><span>Fatura Laís (líquida)</span><span class="val">R$ 4.867,50</span></div>
+        <div class="line"><span>Fatura Enzo (líquida)</span><span class="val">R$ 9.935,94</span></div>
+        <div class="line"><span>Gasto extra até fim do mês</span><span class="val">R$ 600,00</span></div>
+        <div class="line total"><span>Renda restante recebida</span><span class="val">R$ 10.000,00</span></div>
+        <div class="line total"><span>Saldo de julho</span><span class="val" style="color:var(--neg)">−R$ 5.653,44</span></div>
+        <div class="note">Faturas já líquidas de reembolsos (Dell e Recanto Gaúcho, cobertos pela empresa).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Agosto <span class="tag pos">+R$ 1.372,36</span></div>
+        <div class="line"><span>Saldo herdado de julho</span><span class="val">−R$ 5.653,44</span></div>
+        <div class="line"><span>Renda</span><span class="val">+R$ 15.000,00</span></div>
+        <div class="line"><span>Dízimo <span class="badge-inline">pausado</span></span><span class="val">R$ 0,00</span></div>
+        <div class="line"><span>Cuidado pessoal Laís <span class="badge-inline">reduzido</span></span><span class="val">R$ 200,00</span></div>
+        <div class="line"><span>Outras contas fixas</span><span class="val">R$ 3.574,20</span></div>
+        <div class="line"><span>Alimentação + Combustível</span><span class="val">R$ 4.200,00</span></div>
+        <div class="line"><span>Fatura cartões</span><span class="val">R$ 0,00</span></div>
+        <div class="line total"><span>Saldo final de agosto</span><span class="val" style="color:var(--sage)">+R$ 1.372,36</span></div>
+        <div class="note">Sem fatura de cartão em agosto — ela foi adiada para vencer em setembro.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Setembro <span class="tag pos">+R$ 1.439,19</span></div>
+        <div class="line"><span>Saldo herdado de agosto</span><span class="val">+R$ 1.372,36</span></div>
+        <div class="line"><span>Renda</span><span class="val">+R$ 15.000,00</span></div>
+        <div class="line"><span>Dízimo <span class="badge-inline">pausado</span></span><span class="val">R$ 0,00</span></div>
+        <div class="line"><span>Cuidado pessoal Laís <span class="badge-inline">reduzido</span></span><span class="val">R$ 200,00</span></div>
+        <div class="line"><span>Outras contas fixas</span><span class="val">R$ 3.574,20</span></div>
+        <div class="line"><span>Alimentação + Combustível</span><span class="val">R$ 4.200,00</span></div>
+        <div class="line"><span>Fatura cartões (vence 02/09)</span><span class="val">R$ 5.958,97</span></div>
+        <div class="line"><span>Visto americano do Enzo</span><span class="val">~R$ 1.000,00</span></div>
+        <div class="line total"><span>Saldo final de setembro</span><span class="val" style="color:var(--sage)">+R$ 1.439,19</span></div>
+        <div class="note">Mês mais apertado do período — inclui a última parcela grande da Ebema (R$ 3.593,11) e o visto.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Outubro <span class="tag pos">+R$ 5.557,94</span></div>
+        <div class="line"><span>Saldo herdado de setembro</span><span class="val">+R$ 1.439,19</span></div>
+        <div class="line"><span>Renda</span><span class="val">+R$ 15.000,00</span></div>
+        <div class="line"><span>Dízimo <span class="badge-inline">normal</span></span><span class="val">R$ 1.800,00</span></div>
+        <div class="line"><span>Cuidado pessoal Laís <span class="badge-inline">normal</span></span><span class="val">R$ 400,00</span></div>
+        <div class="line"><span>Outras contas fixas</span><span class="val">R$ 3.574,20</span></div>
+        <div class="line"><span>Alimentação + Combustível</span><span class="val">R$ 4.200,00</span></div>
+        <div class="line"><span>Fatura cartões (vence 02/10)</span><span class="val">R$ 907,05</span></div>
+        <div class="line total"><span>Saldo final de outubro</span><span class="val" style="color:var(--sage)">+R$ 5.557,94</span></div>
+        <div class="note">Dízimo e cuidado pessoal voltam ao normal. A Ebema grande já saiu da conta.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Novembro <span class="tag pos">+R$ 10.275,84</span></div>
+        <div class="line"><span>Saldo herdado de outubro</span><span class="val">+R$ 5.557,94</span></div>
+        <div class="line"><span>Renda</span><span class="val">+R$ 15.000,00</span></div>
+        <div class="line"><span>Contas fixas (normal)</span><span class="val">R$ 5.774,20</span></div>
+        <div class="line"><span>Alimentação + Combustível</span><span class="val">R$ 4.200,00</span></div>
+        <div class="line"><span>Fatura cartões (vence 02/11)</span><span class="val">R$ 307,90</span></div>
+        <div class="line total"><span>Saldo final de novembro</span><span class="val" style="color:var(--sage)">+R$ 10.275,84</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Dezembro <span class="tag pos">+R$ 14.993,74</span></div>
+        <div class="line"><span>Saldo herdado de novembro</span><span class="val">+R$ 10.275,84</span></div>
+        <div class="line"><span>Renda</span><span class="val">+R$ 15.000,00</span></div>
+        <div class="line"><span>Contas fixas (normal)</span><span class="val">R$ 5.774,20</span></div>
+        <div class="line"><span>Alimentação + Combustível</span><span class="val">R$ 4.200,00</span></div>
+        <div class="line"><span>Fatura cartões (vence 02/12)</span><span class="val">R$ 307,90</span></div>
+        <div class="line total"><span>Saldo final de dezembro</span><span class="val" style="color:var(--sage)">+R$ 14.993,74</span></div>
+      </div>
+
+      <div class="section-title">Parcelas dos Cartões</div>
+      <div class="section-sub">Cada coluna = fatura que vence naquele mês. Ex: coluna Set/26 = fatura que fecha e vence em 02/09, com os gastos de agosto.</div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Cartão</th><th>Descrição</th><th>Ago/26</th><th>Set/26</th><th>Out/26</th><th>Nov/26</th><th>Dez/26</th><th>Jan/27</th><th>Fev/27</th><th>Mar/27</th><th>Abr/27</th><th>Mai/27</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Laís Nubank</td><td>Dell (notebook)</td><td>374,91</td><td>374,91</td><td>374,91</td><td>374,91</td><td>374,91</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr><td>Laís Nubank</td><td>Asaas Gp Trainer</td><td>129,00</td><td>129,00</td><td>129,00</td><td>129,00</td><td>129,00</td><td>129,00</td><td>129,00</td><td>129,00</td><td>129,00</td><td>129,00</td></tr>
+            <tr><td>Laís Nubank</td><td>Amazon</td><td>54,15</td><td>54,15</td><td>54,15</td><td>54,15</td><td>54,15</td><td>54,15</td><td>54,15</td><td>54,15</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr><td>Laís Nubank</td><td>Mp Jordannagalia</td><td>123,26</td><td>123,26</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr><td>Laís Nubank</td><td>Loja Ceipequenoanjo</td><td>300,96</td><td>300,96</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr><td>Laís Nubank</td><td>Amazon Marketplace</td><td>61,47</td><td>61,47</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr><td>Laís Nubank</td><td>Londres Bijouterias</td><td>122,40</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr><td>Enzo Nubank</td><td>Ebema Veículos (grande)</td><td>3.593,11</td><td>3.593,11</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr><td>Enzo Nubank</td><td>Ebema Veículos</td><td>359,16</td><td>359,16</td><td>359,16</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr><td>Enzo Nubank</td><td>Prix Veículos</td><td>759,24</td><td>759,24</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr><td>Enzo Nubank</td><td>G40 Treinamento</td><td>124,75</td><td>124,75</td><td>124,75</td><td>124,75</td><td>124,75</td><td>124,75</td><td>124,75</td><td>124,75</td><td>124,75</td><td>124,75</td></tr>
+            <tr><td>Enzo Nubank</td><td>Leroy Merlin</td><td>139,57</td><td>139,57</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr><td>Enzo Nubank</td><td>ML Percussa</td><td>74,31</td><td>74,31</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr><td>Enzo Nubank</td><td>ML Mercadol</td><td>35,24</td><td>35,24</td><td>35,24</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr><td>Santander</td><td>Fazenda Hotéis</td><td>204,75</td><td>204,75</td><td>204,75</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr><td>Reembolso</td><td>(−) Empresa — Dell</td><td class="cell-neg">−374,91</td><td class="cell-neg">−374,91</td><td class="cell-neg">−374,91</td><td class="cell-neg">−374,91</td><td class="cell-neg">−374,91</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td></tr>
+            <tr class="total-row"><td colspan="2">TOTAL DA FATURA</td><td>6.081,37</td><td>5.958,97</td><td>907,05</td><td>307,90</td><td>307,90</td><td>307,90</td><td>307,90</td><td>307,90</td><td>253,75</td><td>253,75</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">Coluna Ago/26 é a fatura que já fechou (paga com a renda de julho). As demais são projeções do que já está contratado.</div>
+
+      <div class="section-title">Fluxo Mensal completo</div>
+      <div class="section-sub">Mesma lógica das telas acima, em formato de tabela — bom pra comparar os meses lado a lado.</div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th></th><th>Ago/26</th><th>Set/26</th><th>Out/26</th><th>Nov/26</th><th>Dez/26</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="flux-row-label">Saldo herdado</td><td class="cell-neg">−5.653,44</td><td>1.372,36</td><td>1.439,19</td><td>5.557,94</td><td>10.275,84</td></tr>
+            <tr><td class="flux-row-label">Renda do mês</td><td>15.000,00</td><td>15.000,00</td><td>15.000,00</td><td>15.000,00</td><td>15.000,00</td></tr>
+            <tr><td class="flux-row-label">Dízimo</td><td>0,00</td><td>0,00</td><td>1.800,00</td><td>1.800,00</td><td>1.800,00</td></tr>
+            <tr><td class="flux-row-label">Cuidado pessoal Laís</td><td>200,00</td><td>200,00</td><td>400,00</td><td>400,00</td><td>400,00</td></tr>
+            <tr><td class="flux-row-label">Outras contas fixas</td><td>3.574,20</td><td>3.574,20</td><td>3.574,20</td><td>3.574,20</td><td>3.574,20</td></tr>
+            <tr><td class="flux-row-label">Alimentação + Combustível</td><td>4.200,00</td><td>4.200,00</td><td>4.200,00</td><td>4.200,00</td><td>4.200,00</td></tr>
+            <tr><td class="flux-row-label">Fatura cartões</td><td>0,00</td><td>5.958,97</td><td>907,05</td><td>307,90</td><td>307,90</td></tr>
+            <tr><td class="flux-row-label">Ajuste pontual (visto Enzo)</td><td>0,00</td><td>1.000,00</td><td>0,00</td><td>0,00</td><td>0,00</td></tr>
+            <tr class="flux-final"><td>SALDO FINAL</td><td>1.372,36</td><td>1.439,19</td><td>5.557,94</td><td>10.275,84</td><td>14.993,74</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer">Atualizado pela última conversa com a Laís · valores sujeitos a ajuste conforme as faturas reais fecharem</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
