@@ -335,12 +335,12 @@ async function deleteGoal(id) {
 // ---------- RESUMO (timeline estática) ----------
 function renderTimeline() {
   const data = [
-    { m: 'Jul', v: -5653.44 },
-    { m: 'Ago', v: 1372.36 },
-    { m: 'Set', v: 1439.19 },
-    { m: 'Out', v: 5557.94 },
-    { m: 'Nov', v: 10275.84 },
-    { m: 'Dez', v: 14993.74 }
+    { m: 'Jul', v: -6608.35 },
+    { m: 'Ago', v: 417.45 },
+    { m: 'Set', v: 484.28 },
+    { m: 'Out', v: 4603.03 },
+    { m: 'Nov', v: 9320.93 },
+    { m: 'Dez', v: 14038.83 }
   ];
   const maxAbs = Math.max(...data.map(d => Math.abs(d.v)));
   const tl = document.getElementById('timeline');
